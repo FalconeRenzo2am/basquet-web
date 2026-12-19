@@ -21,9 +21,14 @@ export default function Navbar() {
     }
   }, [pathname, dispatch]);
 
-  const handleLogout = () => {
-    saliendo.current = true;
-    navigate("/");
+    const handleLogout = () => {
+    if (pathname === "/") {
+      // Ya estamos en Inicio: alcanza con borrar la sesión
+      dispatch(cerrarSesion());
+    } else {
+      saliendo.current = true;
+      navigate("/");
+    }
   };
 
   return (

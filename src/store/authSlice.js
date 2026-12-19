@@ -4,21 +4,21 @@ import api, { mensajeDeError } from "../api/axios";
 // Lee el usuario guardado en el navegador (si hay una sesión previa)
 const usuarioGuardado = () => {
   try {
-    return JSON.parse(localStorage.getItem("user"));
+    return JSON.parse(sessionStorage.getItem("user"));
   } catch {
     return null;
   }
 };
 
 // Thunk = acción asíncrona. Llama a POST /auth/login y, si sale bien,
-// guarda el token en localStorage para que la sesión sobreviva a un F5.
+// guarda el token en sessionStorage para que la sesión sobreviva a un F5.
 export const login = createAsyncThunk(
   "auth/login",
   async (credenciales, { rejectWithValue }) => {
     try {
       const { data } = await api.post("/auth/login", credenciales);
-      localStorage.setItem("token", data.data.token);
-      localStorage.setItem("user", JSON.stringify(data.data.user));
+      sessionStorage.setItem("token", data.data.token);
+      sessionStorage.setItem("user", JSON.stringify(data.data.user));
       return data.data; // { token, user }
     } catch (error) {
       return rejectWithValue(mensajeDeError(error));
@@ -29,7 +29,7 @@ export const login = createAsyncThunk(
 const authSlice = createSlice({
   name: "auth",
   initialState: {
-    token: localStorage.getItem("token"),
+    token: sessionStorage.getItem("token"),
     user: usuarioGuardado(),
     status: "idle", // idle | loading | succeeded | failed
     error: null,
@@ -64,8 +64,8 @@ const { sesionCerrada } = authSlice.actions;
 
 // Cerrar sesión: borra el token del navegador y vacía el estado de Redux.
 export const cerrarSesion = () => (dispatch) => {
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("user");
   dispatch(sesionCerrada());
 };
 

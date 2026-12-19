@@ -9,7 +9,7 @@ const api = axios.create({
 // INTERCEPTOR DE PEDIDOS: antes de enviar cada request, si hay un token guardado
 // lo agrega en el header  Authorization: Bearer <token>. El backend lo verifica.
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -24,8 +24,8 @@ api.interceptors.response.use(
   (error) => {
     const esLogin = error.config?.url?.includes("/auth/login");
     if (error.response?.status === 401 && !esLogin) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
+      sessionStorage.removeItem("token");
+      sessionStorage.removeItem("user");
       window.location.assign("/login");
     }
     return Promise.reject(error);
