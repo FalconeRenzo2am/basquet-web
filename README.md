@@ -1,5 +1,10 @@
 # Basquet Jerseys – Frontend
 
+- **Web (Vercel):** https://basquet-web.vercel.app
+- **API (Vercel):** https://basquet-api.vercel.app/api
+- **Usuario de prueba:** `admin@basquet.com` / `Admin1234`
+
+
 Frontend del TP final de Metodologías y Desarrollo Web (UAI). Catálogo de camisetas de básquet con panel privado de administración.
 
 - **Backend (API REST):** https://github.com/FalconeRenzo2am/basquet-api
